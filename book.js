@@ -248,6 +248,30 @@ function makeBook(theatre) {
     a.href = URL.createObjectURL(file); a.download = `${day(p.date)} ${p.words[0]}.jpg`;
     a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 20000);
   }
+  // ---- the whole diary as one file ------------------------------------------------
+  const text = b => new Promise((yes, no) => { const r = new FileReader(); r.onload = () => yes(r.result); r.onerror = () => no(r.error); r.readAsDataURL(b); });
+  // Typed arrays would come back from JSON as plain objects, so they are written as plain lists.
+  const plain = (k, v) => ArrayBuffer.isView(v) ? Array.from(v) : v;
+  async function pack() {
+    await load();
+    const all = await Promise.all(pages.map(async p => ({ ...p, unsaved: undefined, doodle: await text(p.doodle), plant: await text(p.plant) })));
+    return new Blob([JSON.stringify({ shanhushu: 1, pages: all }, plain)], { type: 'application/json' });
+  }
+  // Adds the pages of a backup to this diary. Pages already here are left as they are. Returns how many were new.
+  async function unpack(file) {
+    const data = JSON.parse(await file.text());
+    const good = p => p && p.id != null && Number.isFinite(p.date) && Array.isArray(p.words) && p.words.length > 2 && p.words.every(w => typeof w === 'string') && Array.isArray(p.lines) && Array.isArray(p.size)
+      && [p.doodle, p.plant].every(d => typeof d === 'string' && d.startsWith('data:image/jpeg;base64,'));
+    if (data.shanhushu !== 1 || !Array.isArray(data.pages) || !data.pages.every(good)) throw new Error('not a diary');
+    await load();
+    const here = new Set(pages.map(p => p.id)), fresh = data.pages.filter(p => !here.has(p.id));
+    for (const p of fresh) for (const side of ['doodle', 'plant']) p[side] = await (await fetch(p[side])).blob();
+    const db = await opened;                     // all of them or none
+    await new Promise((yes, no) => { const job = db.transaction('pages', 'readwrite'), s = job.objectStore('pages'); fresh.forEach(p => s.put(p)); job.oncomplete = yes; job.onerror = job.onabort = () => no(job.error); });
+    await load();
+    if (book.open) { pages.forEach(rename); if (!index.hidden) contents(true); }
+    return fresh.length;
+  }
   load();
-  return { keep, open, met, used, compose, go, contents, get pages() { return pages; }, get turning() { return turning; } };
+  return window.diary = { keep, open, met, used, pack, unpack, compose, go, contents, get pages() { return pages; }, get turning() { return turning; } };
 }

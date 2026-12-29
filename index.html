@@ -121,6 +121,7 @@ h2 a{color:inherit;text-decoration:none;pointer-events:auto}h2 a:hover,h2 a:focu
 #info h2{margin:0 0 14px;font-weight:400;font-size:25px;letter-spacing:.14em}#info p{margin:0 0 .8em}
 #info small{display:block;margin-top:1.8em;padding-top:12px;border-top:1px solid #3b34301f;font-size:13px;line-height:1.8;color:#685e55}
 #info a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:#3b343055}
+#info small button{display:inline;width:auto;height:auto;padding:6px 0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;text-decoration:underline #3b343055 1px;text-underline-offset:4px}
 #info .shut{position:absolute;right:8px;top:8px;width:44px;height:44px;font:24px/1 Georgia,serif;color:#685e55}
 #save svg{stroke-width:1.4;stroke-linejoin:round;opacity:.38;transform:none}
 #save:hover svg,#save:focus-visible svg{opacity:.9}
@@ -154,7 +155,8 @@ h2 a{color:inherit;text-decoration:none;pointer-events:auto}h2 a:hover,h2 a:focu
 <p>乱画的时候，脑子是放空的，心思不知道飘去了哪里。心理学把这叫作「心智游移」，其实就是走神。</p>
 <p>我想留住走神的价值：让一团涂鸦长成一株植物，也算是给它找到一点意义。</p>
 <p>希望它能让你笑一下，也喜欢上生活里这些随手做出来的小东西。</p>
-<small>有一种树也叫<a href="https://zh.wikipedia.org/zh-cn/%E7%8F%8A%E7%91%9A%E6%A0%91" target="_blank" rel="noopener noreferrer">珊瑚树</a>，名字就是跟它借的。<br>植物资料：<span><a href="https://www.wikidata.org/" target="_blank" rel="noopener noreferrer">Wikidata</a> CC0</span> · <span><a href="https://zh.wikipedia.org/" target="_blank" rel="noopener noreferrer">维基百科</a> CC BY-SA 4.0</span> · <span><a href="https://www.gbif.org/" target="_blank" rel="noopener noreferrer">GBIF</a> CC BY 4.0</span></small>
+<small>有一种树也叫<a href="https://zh.wikipedia.org/zh-cn/%E7%8F%8A%E7%91%9A%E6%A0%91" target="_blank" rel="noopener noreferrer">珊瑚树</a>，名字就是跟它借的。<br>植物资料：<span><a href="https://www.wikidata.org/" target="_blank" rel="noopener noreferrer">Wikidata</a> CC0</span> · <span><a href="https://zh.wikipedia.org/" target="_blank" rel="noopener noreferrer">维基百科</a> CC BY-SA 4.0</span> · <span><a href="https://www.gbif.org/" target="_blank" rel="noopener noreferrer">GBIF</a> CC BY 4.0</span><br><span>日记只存在这个浏览器里：<button id="pack" type="button">备份</button> · <button id="unpack" type="button">放回</button></span> <span id="packed" role="status"></span></small>
+<input id="backup" type="file" accept=".json,application/json" hidden>
 </dialog>
 <p id="sorry" hidden>这个浏览器画不了水彩，换新一点的 Chrome、Safari 或 Firefox 试试。</p>
 <script src="words.js"></script>
